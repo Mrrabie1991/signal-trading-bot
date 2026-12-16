@@ -1,5 +1,6 @@
 # Signal Trading Bot
 
+[![CI](https://github.com/Mrrabie1991/signal-trading-bot/actions/workflows/ci.yml/badge.svg)](https://github.com/Mrrabie1991/signal-trading-bot/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![Tests](https://img.shields.io/badge/tests-63%20passed-brightgreen)
 ![Coverage](https://img.shields.io/badge/coverage-87%25-brightgreen)
