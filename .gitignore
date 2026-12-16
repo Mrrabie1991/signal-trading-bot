@@ -5,7 +5,7 @@ __pycache__/
 venv/
 .env
 config/config.yaml
-data/
+/data/
 reports/
 .pytest_cache/
 .ruff_cache/
