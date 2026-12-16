@@ -1,0 +1,28 @@
+//@version=5
+// Supertrend strategy that sends JSON alerts to the Signal Trading Bot.
+// 1) Add to chart  2) Create alert -> Condition: this strategy
+// 3) Enable "Webhook URL" = https://<your-server>/webhook
+// 4) Message: {{strategy.order.alert_message}}
+strategy("Supertrend -> Signal Bot", overlay=true, initial_capital=10000,
+     default_qty_type=strategy.percent_of_equity, default_qty_value=25)
+
+atrLength  = input.int(10, "ATR length")
+factor     = input.float(3.0, "Factor", step=0.1)
+passphrase = input.string("change-me", "Webhook passphrase")
+
+[st, direction] = ta.supertrend(factor, atrLength)
+plot(direction < 0 ? st : na, "Up trend", color=color.green, style=plot.style_linebr)
+plot(direction > 0 ? st : na, "Down trend", color=color.red, style=plot.style_linebr)
+
+// In Pine, direction < 0 means up-trend.
+goLong  = ta.change(direction) < 0
+goShort = ta.change(direction) > 0
+
+msg(action) =>
+    '{"passphrase":"' + passphrase + '","symbol":"' + syminfo.ticker + '","action":"' + action +
+     '","price":' + str.tostring(close) + ',"stop_loss":' + str.tostring(st) + '}'
+
+if goLong
+    strategy.entry("Long", strategy.long, alert_message=msg("buy"))
+if goShort
+    strategy.close("Long", alert_message=msg("sell"))

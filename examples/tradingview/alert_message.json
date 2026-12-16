@@ -1,0 +1,7 @@
+{
+  "passphrase": "change-me-to-a-long-random-string",
+  "symbol": "{{ticker}}",
+  "action": "{{strategy.order.action}}",
+  "price": {{close}},
+  "comment": "TradingView alert"
+}

@@ -1,0 +1,15 @@
+services:
+  bot:
+    build: .
+    container_name: signal-trading-bot
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./config:/app/config:ro
+      - ./data:/app/data
+    command: ["serve", "--config", "config/config.yaml", "--with-strategy"]
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }

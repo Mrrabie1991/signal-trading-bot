@@ -1,0 +1,50 @@
+# ---------------------------------------------------------------------------
+# Signal Trading Bot configuration
+# Copy to config/config.yaml and adjust. Secrets come from .env (${VAR}).
+# ---------------------------------------------------------------------------
+
+mode: paper                 # paper (simulated, default) | live (real orders!)
+symbols: [BTC/USDT, ETH/USDT]
+timeframe: 1h               # candle size for indicator strategies
+quote_currency: USDT
+poll_interval_seconds: 60   # how often the strategy loop checks the market
+state_file: data/state.json # open positions survive restarts
+
+exchange:
+  id: binance               # any ccxt exchange id: bybit, okx, kucoin, ...
+  market_type: spot         # spot | future
+  api_key: ${EXCHANGE_API_KEY}
+  api_secret: ${EXCHANGE_API_SECRET}
+  password: ${EXCHANGE_PASSWORD:-}
+  sandbox: true             # use the exchange testnet when available
+
+strategy:
+  name: supertrend          # ema_cross | rsi_reversion | supertrend | macd_trend
+  params:
+    length: 10
+    multiplier: 3.0
+
+risk:
+  risk_per_trade_pct: 1.0     # % of equity lost if the stop is hit
+  max_position_pct: 25.0      # cap on position value as % of equity
+  max_open_positions: 3
+  daily_loss_limit_pct: 5.0   # stop opening trades after this daily drawdown
+  stop_loss_atr_mult: 2.0     # stop = entry -/+ ATR * mult (if signal has no stop)
+  take_profit_rr: 2.0         # target = 2x the stop distance (reward:risk)
+  default_stop_loss_pct: 2.0  # fallback when ATR is unavailable (webhooks)
+  allow_short: false          # true for futures accounts
+
+paper:
+  starting_balance: 10000
+  fee_pct: 0.1
+  slippage_pct: 0.05
+
+webhook:
+  host: 0.0.0.0
+  port: 8000
+  passphrase: ${WEBHOOK_PASSPHRASE}
+
+telegram:
+  enabled: false
+  bot_token: ${TELEGRAM_BOT_TOKEN}
+  chat_id: ${TELEGRAM_CHAT_ID}
