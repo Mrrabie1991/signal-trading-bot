@@ -58,7 +58,7 @@ flowchart LR
 </div>
 
 ```bash
-git clone https://github.com/<your-user>/signal-trading-bot.git
+git clone https://github.com/Mrrabie1991/signal-trading-bot.git
 cd signal-trading-bot
 python -m venv .venv && source .venv/bin/activate     # در ویندوز: .venv\Scripts\activate
 pip install -e ".[dev]"
